@@ -64,13 +64,13 @@ export function drawHUD(ctx, s) {
   ctx.fillText(s.dashReady ? 'DASH READY [SHIFT]' : 'DASH…', 30, CFG.H - 44);
   bar(ctx, 30, CFG.H - 36, 222, 10, s.dashFrac, s.dashReady ? '#7ad0ff' : '#8a8f98');
 
-  // Bottom-right: farmer meter (how close Gus is)
+  // Bottom-right: farmer meter (how close Bram is)
   pill(ctx, W - 266, CFG.H - 66, 250, 50);
   ctx.fillStyle = PALETTE.textLight;
   ctx.font = 'bold 15px sans-serif';
   ctx.textAlign = 'left';
   const gapFrac = 1 - s.farmerGap / 320;
-  ctx.fillText(s.farmerState === 'chase' ? '⚠ FARMER GUS — RUN!' : 'FARMER GUS', W - 252, CFG.H - 44);
+  ctx.fillText(s.farmerState === 'chase' ? '⚠ FARMER BRAM — RUN!' : 'FARMER BRAM', W - 252, CFG.H - 44);
   bar(ctx, W - 252, CFG.H - 36, 222, 10, gapFrac, s.farmerState === 'chase' ? PALETTE.danger : PALETTE.hudBar);
 
   // Bottom-center: controls hint
@@ -122,7 +122,7 @@ export function drawTitle(ctx, best) {
   ctx.fillStyle = '#fff6e0';
   ctx.fillText('A turkey escape game — 3 stages, 1200 m', W / 2, 262);
   ctx.font = 'bold 21px sans-serif';
-  ctx.fillText('Outrun Farmer Gus. Dodge the oven & the carving knives.', W / 2, 310);
+  ctx.fillText('Outrun Farmer Bram. Dodge the oven & the carving knives.', W / 2, 310);
   ctx.fillText('Grab corn. Hide behind haystacks. Reach freedom.', W / 2, 340);
   // Start button
   ctx.fillStyle = '#d92b1f';
@@ -154,7 +154,7 @@ export function drawEnd(ctx, won, score, distM, best, corn) {
   ctx.lineWidth = 6;
   const sub = won
     ? 'The turkey made it past the farm — Thanksgiving is saved!'
-    : 'Farmer Gus got his dinner. The turkey runs again.';
+    : 'Farmer Bram got his dinner. The turkey runs again.';
   ctx.strokeText(sub, W / 2, 262);
   ctx.fillStyle = '#fff6e0';
   ctx.fillText(sub, W / 2, 262);
@@ -162,11 +162,21 @@ export function drawEnd(ctx, won, score, distM, best, corn) {
   ctx.fillText(`SCORE ${score}   •   ${Math.floor(distM)} m   •   🌽 ${corn}`, W / 2, 330);
   ctx.font = 'bold 22px sans-serif';
   ctx.fillText(`BEST ${Math.max(best, score)}`, W / 2, 368);
+  // NEW BEST badge: the score just set (or tied) the best.
+  if (score > 0 && score >= best) {
+    ctx.fillStyle = '#ffd94a';
+    ctx.beginPath();
+    ctx.roundRect(W / 2 - 110, 388, 220, 34, 10);
+    ctx.fill();
+    ctx.fillStyle = '#4a2c00';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('★ NEW BEST! ★', W / 2, 412);
+  }
   ctx.fillStyle = '#d92b1f';
   ctx.beginPath();
-  ctx.roundRect(W / 2 - 150, 420, 300, 70, 14);
+  ctx.roundRect(W / 2 - 180, 440, 360, 70, 14);
   ctx.fill();
   ctx.fillStyle = '#fff6e0';
   ctx.font = 'bold 28px sans-serif';
-  ctx.fillText('↻  RUN AGAIN  [SPACE]', W / 2, 465);
+  ctx.fillText('↻  RUN AGAIN  [SPACE]', W / 2, 485);
 }

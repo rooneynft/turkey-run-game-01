@@ -68,16 +68,17 @@ export function drawTurkey(ctx, t) {
   ctx.lineTo(8 - legSwing, 46);
   ctx.stroke();
 
-  // Tail fan
+  // Tail fan — seven feathers, spread wide so the bird reads as a turkey
+  // even at thumbnail size.
   const tailColors = PALETTE.turkeyTail;
-  for (let i = 0; i < 5; i++) {
-    const ang = (-0.9 + i * 0.45) - Math.PI / 2;
+  for (let i = 0; i < 7; i++) {
+    const ang = (-1.15 + i * 0.383) - Math.PI / 2;
     ctx.save();
     ctx.translate(-26, -6);
     ctx.rotate(ang + Math.PI / 2 + 0.35);
-    ctx.fillStyle = tailColors[i];
+    ctx.fillStyle = tailColors[i % tailColors.length];
     ctx.beginPath();
-    ctx.ellipse(0, -20, 9, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -24, 10, 26, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }

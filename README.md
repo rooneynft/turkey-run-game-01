@@ -13,17 +13,17 @@ Thanksgiving is coming and you are the dinner. Run!
 A side-view runner in plain 2D canvas, no engine, no network, playable
 offline in a desktop browser from static files. The turkey runs right
 through **three stages** — the farmyard, the garden, then the kitchen —
-while **Farmer Gus** chases from the left with a real four-state guard AI
+while **Farmer Bram** chases from the left with a real four-state guard AI
 — patrol, suspicious, chase, search — a vision cone, a suspicion meter,
 a last-seen memory, and a noise system (a loud dash makes him look).
 Dodge the **oven** and the falling **carving knives**, jump the rolling
 pumpkins and the garden **rakes**, duck the knives **thrown** at you in
 the kitchen, grab corn for score, and reach **1200 m** to escape
-Thanksgiving dinner. Gus gets faster every stage, and the knives fall
+Thanksgiving dinner. Bram gets faster every stage, and the knives fall
 quicker.
 
 - **Controls:** SPACE / click to jump, SHIFT to dash, M to mute. The dash
-  is fast but loud — Gus hears it.
+  is fast but loud — Bram hears it.
 - **HUD:** score, corn, best score, distance to freedom, 3 lives, a dash
   meter, a farmer-proximity meter, the stage label and a progress bar.
 - **Screens:** title, run, caught / escaped end screens, restart.
@@ -53,7 +53,7 @@ node serve.ts   # not shipped; any static server works, e.g. python3 -m http.ser
 | `game/src/audio.js` | Synthesized WebAudio SFX |
 | `game/src/particles.js` | Feathers, dust, sparkles, bursts |
 | `game/src/turkey.js` | The player: run, jump, dash, draw |
-| `game/src/farmer.js` | Farmer Gus: 4-state AI + vision cone + draw, pace per stage |
+| `game/src/farmer.js` | Farmer Bram: 4-state AI + vision cone + draw, pace per stage |
 | `game/src/hazards.js` | Oven, knives, thrown knives, pumpkins, rakes, corn |
 | `game/src/world.js` | Farmyard / garden / kitchen scenery, parallax |
 | `game/src/hud.js` | HUD, title screen, end screens |

@@ -25,15 +25,15 @@ export function applyShot(state, shot) {
     state.mode = 'play';
     state.stageIdx = 0;
     state.stageName = 'STAGE 1 — THE FARMYARD';
-    state.distM = 247;
-    state.score = 569;
+    state.distM = 318;
+    state.score = 468;
     state.corn = 6;
     state.lives = 3;
     state.farmer.x = state.turkey.x - 190;
     state.farmer.state = 'chase';
     state.farmer.suspicion = 0.9;
-    state.banner = '⚠ GUS IS ONTO YOU — RUN! ⚠';
-    state.bannerSub = 'Farmer Gus is closing in';
+    state.banner = '⚠ BRAM IS ONTO YOU — RUN! ⚠';
+    state.bannerSub = 'Farmer Bram is closing in';
     state.bannerColor = '#ffd94a';
     state.bannerT = 99;
     state.hazards.items.push(
@@ -52,8 +52,8 @@ export function applyShot(state, shot) {
     state.mode = 'play';
     state.stageIdx = 2;
     state.stageName = 'STAGE 3 — THE KITCHEN';
-    state.distM = 812;
-    state.score = 1240;
+    state.distM = 847;
+    state.score = 1197;
     state.corn = 14;
     state.lives = 2;
     state.farmer.x = state.turkey.x - 150;
@@ -80,7 +80,7 @@ export function applyShot(state, shot) {
     state.stageIdx = 2;
     state.stageName = 'STAGE 3 — THE KITCHEN';
     state.distM = 1200;
-    state.score = 2480;
+    state.score = 1725;
     state.corn = 21;
     state.lives = 2;
     return;

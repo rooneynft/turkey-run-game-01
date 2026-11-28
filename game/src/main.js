@@ -1,5 +1,5 @@
 // GOBBLE DASH — a turkey escape game. The turkey runs right through the
-// farmyard; Farmer Gus chases from the left with a four-state guard AI
+// farmyard; Farmer Bram chases from the left with a four-state guard AI
 // (patrol / suspicious / chase / search) and a vision cone; the oven burns,
 // carving knives rain, pumpkins roll, and corn pays score. Reach 1200 m to
 // escape Thanksgiving dinner. Title → run → caught or escaped → restart.
@@ -68,7 +68,7 @@ function resetRun(seedStr) {
   state.camX = 420;
   state.time = 0;
   state.banner = 'RUN! THANKSGIVING IS COMING!';
-  state.bannerSub = 'Farmer Gus is behind you';
+  state.bannerSub = 'Farmer Bram is behind you';
   state.bannerColor = '#ffd94a';
   state.bannerT = 2.2;
   state.shake = 0;
@@ -165,7 +165,7 @@ function step(dt) {
     state.stageIdx = newStage;
     state.stageName = STAGES[newStage].name;
     setFarmerPace(state.farmer, STAGES[newStage].farmerChase);
-    state.banner = newStage === 1 ? '🌻 TO THE GARDEN — GUS IS FASTER!' : '🔥 INTO THE KITCHEN — WATCH THE OVEN! 🔥';
+    state.banner = newStage === 1 ? '🌻 TO THE GARDEN — BRAM IS FASTER!' : '🔥 INTO THE KITCHEN — WATCH THE OVEN! 🔥';
     state.bannerSub = newStage === 1 ? 'Rakes underfoot — jump them' : 'Ovens, falling knives, thrown knives';
     state.bannerColor = newStage === 1 ? '#b8d96a' : '#ff9a3c';
     state.bannerT = 2.4;
@@ -173,8 +173,8 @@ function step(dt) {
   }
 
   updateFarmer(state.farmer, state.turkey, dt, audio, () => {
-    state.banner = '⚠ GUS IS ONTO YOU — RUN! ⚠';
-    state.bannerSub = 'Farmer Gus is closing in';
+    state.banner = '⚠ BRAM IS ONTO YOU — RUN! ⚠';
+    state.bannerSub = 'Farmer Bram is closing in';
     state.bannerColor = '#ffd94a';
     state.bannerT = 1.8;
   });

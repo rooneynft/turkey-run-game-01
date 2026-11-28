@@ -9,6 +9,11 @@ export function createWorld(rng) {
   for (let i = 0; i < 7; i++) {
     clouds.push({ x: rand(rng, 0, 1280), y: rand(rng, 40, 190), s: rand(rng, 0.6, 1.4), v: rand(rng, 6, 16) });
   }
+  // Birds crossing the sky so the mid-sky isn't empty on the cover.
+  const birds = [];
+  for (let i = 0; i < 5; i++) {
+    birds.push({ x: rand(rng, 0, 1280), y: rand(rng, 80, 260), s: rand(rng, 0.7, 1.3), v: rand(rng, 10, 26) });
+  }
   const fences = [];
   for (let x = 0; x < 5200; x += 260) {
     fences.push({ x, broken: rng() < 0.25 });
@@ -22,7 +27,7 @@ export function createWorld(rng) {
   for (let x = 700; x < 5200; x += 900 + rand(rng, 0, 400)) {
     patches.push({ x, n: 2 + randInt(rng, 0, 2) });
   }
-  return { rng, clouds, fences, stacks, patches, hillOff: 0 };
+  return { rng, clouds, birds, fences, stacks, patches, hillOff: 0 };
 }
 
 export function drawWorld(ctx, w, camX, dt, stageIdx) {
@@ -69,6 +74,21 @@ function drawOutdoor(ctx, w, camX, dt, stage, theme) {
     ctx.ellipse(x - 34 * s, y + 8 * s, 34 * s, 14 * s, 0, 0, Math.PI * 2);
     ctx.ellipse(x + 36 * s, y + 8 * s, 36 * s, 15 * s, 0, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  // Birds crossing the sky (fill the mid-sky so the cover isn't empty up top)
+  ctx.strokeStyle = 'rgba(46,26,8,0.7)';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  for (const b of w.birds) {
+    b.x -= b.v * dt;
+    if (b.x < -40) { b.x = W + 40; b.y = 80 + ((b.y * 7) % 180); }
+    const s = b.s;
+    ctx.beginPath();
+    ctx.moveTo(b.x - 11 * s, b.y - 4 * s);
+    ctx.lineTo(b.x, b.y + 2 * s);
+    ctx.lineTo(b.x + 11 * s, b.y - 4 * s);
+    ctx.stroke();
   }
 
   // Far hills
@@ -307,6 +327,41 @@ function drawKitchen(ctx, w, camX, dt, theme) {
     ctx.fillStyle = '#6e4a22';
     ctx.fillRect(x + 96, 120, 8, 240);
     ctx.fillRect(x, 236, 200, 8);
+  }
+
+  // Wall shelf with plates and a jar (world-anchored, fills the bare band
+  // between the window and the wainscot so the kitchen wall isn't empty).
+  const shelfSpan = 900;
+  for (let sx = 0; sx < shelfSpan * 2; sx += shelfSpan) {
+    const x = (((sx - camX * 0.5) % (shelfSpan * 2)) + shelfSpan * 2) % (shelfSpan * 2) - 200;
+    if (x < -420 || x > W + 40) continue;
+    ctx.fillStyle = '#6e4a22';
+    ctx.fillRect(x, 430, 380, 12);
+    ctx.fillStyle = '#5a3a1a';
+    ctx.fillRect(x, 442, 380, 4);
+    ctx.fillStyle = '#4a2c12';
+    ctx.fillRect(x + 20, 446, 10, 26);
+    ctx.fillRect(x + 350, 446, 10, 26);
+    const plateColors = ['#d94f30', '#e8a13c', '#3f7a4e', '#c98a3d'];
+    for (let i = 0; i < 4; i++) {
+      const px = x + 44 + i * 64;
+      ctx.fillStyle = plateColors[i];
+      ctx.beginPath();
+      ctx.arc(px, 414, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff6e0';
+      ctx.beginPath();
+      ctx.arc(px, 414, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = plateColors[i];
+      ctx.beginPath();
+      ctx.arc(px, 414, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#8a5a2b';
+    ctx.fillRect(x + 322, 396, 34, 34);
+    ctx.fillStyle = '#6e4520';
+    ctx.fillRect(x + 328, 388, 22, 8);
   }
 
   // Hanging pots and pans from the top
