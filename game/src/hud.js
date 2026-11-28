@@ -32,16 +32,17 @@ export function drawHUD(ctx, s) {
   ctx.fillStyle = PALETTE.corn;
   ctx.fillText(`🌽 ${s.corn}  •  BEST ${s.best}`, 30, 66);
 
-  // Top-center: stage + progress to freedom
-  pill(ctx, W / 2 - 210, 14, 420, 64);
+  // Top-center: stage + progress to freedom. The pill is wide enough that
+  // the FREEDOM label sits inside it, right-aligned on the stage-name line.
+  pill(ctx, W / 2 - 230, 14, 460, 64);
   ctx.fillStyle = PALETTE.textLight;
   ctx.font = 'bold 19px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(s.stageName, W / 2, 40);
-  bar(ctx, W / 2 - 190, 52, 380, 10, s.distM / CFG.TARGET_M, PALETTE.hudBar);
-  ctx.fillStyle = PALETTE.textLight;
+  ctx.fillText(s.stageName, W / 2 - 30, 40);
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('FREEDOM →', W / 2 + 196, 62);
+  ctx.textAlign = 'right';
+  ctx.fillText('FREEDOM →', W / 2 + 218, 40);
+  bar(ctx, W / 2 - 190, 52, 380, 10, s.distM / CFG.TARGET_M, PALETTE.hudBar);
 
   // Top-right: distance + lives
   pill(ctx, W - 266, 14, 250, 64);

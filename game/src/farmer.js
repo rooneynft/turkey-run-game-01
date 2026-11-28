@@ -23,10 +23,20 @@ export function createFarmer(x) {
     walkPhase: 0,
     sightRange: 520,
     sightHalfAngle: 0.62,
-    patrolSpeed: 90,
-    chaseSpeed: 318,
-    searchSpeed: 130,
+    patrolSpeed: 300,
+    chaseSpeed: 352,
+    searchSpeed: 320,
+    suspiciousSpeed: 330,
   };
+}
+
+// The stage sets the farmer's pace: each stage's chase speed comes from
+// STAGES, the other states trail it by a fixed step so the ramp stays fair.
+export function setFarmerPace(f, chase) {
+  f.chaseSpeed = chase;
+  f.suspiciousSpeed = chase - 22;
+  f.searchSpeed = chase - 32;
+  f.patrolSpeed = chase - 52;
 }
 
 function angleDelta(a, b) {
@@ -79,9 +89,9 @@ export function updateFarmer(f, turkey, dt, audio, onSpotted) {
   // a touch faster than the run); a dash or a stumble swings it hard.
   const ve = turkey.stumble > 0 ? 0 : turkey.dashTime > 0 ? 720 : 340;
   const vf =
-    f.state === FARMER_CHASE ? 352 :
-    f.state === FARMER_SUSPICIOUS ? 330 :
-    f.state === FARMER_SEARCH ? 320 : 300;
+    f.state === FARMER_CHASE ? f.chaseSpeed :
+    f.state === FARMER_SUSPICIOUS ? f.suspiciousSpeed :
+    f.state === FARMER_SEARCH ? f.searchSpeed : f.patrolSpeed;
   const gap = turkey.x - f.x;
   const newGap = Math.max(20, Math.min(420, gap + (ve - vf) * dt));
   f.x = turkey.x - newGap;

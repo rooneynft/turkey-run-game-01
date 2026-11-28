@@ -57,5 +57,35 @@ export const PALETTE = {
 };
 
 export const STAGES = [
-  { name: 'STAGE 1 — THE FARMYARD', lenM: 400, farmerSpeed: 250, knifeRate: 1.1 },
+  // Data-driven stages: the farmer gets faster, the knives fall quicker,
+  // and each stage adds its own hazard. Distance bands are in metres.
+  { name: 'STAGE 1 — THE FARMYARD', startM: 0, endM: 400, farmerChase: 352, knifeBase: 1.1, theme: 'farm' },
+  { name: 'STAGE 2 — THE GARDEN', startM: 400, endM: 800, farmerChase: 362, knifeBase: 0.9, theme: 'garden' },
+  { name: 'STAGE 3 — THE KITCHEN', startM: 800, endM: 1200, farmerChase: 372, knifeBase: 0.7, theme: 'kitchen' },
 ];
+
+export function stageAt(distM) {
+  if (distM < STAGES[1].startM) return 0;
+  if (distM < STAGES[2].startM) return 1;
+  return 2;
+}
+
+// Per-stage scenery palettes. Farm keeps the trial's sunset; the garden
+// turns green-gold with hedges; the kitchen moves indoors to warm cream.
+export const THEMES = {
+  farm: {
+    skyTop: '#ff8f2e', skyMid: '#ffb347', skyLow: '#ffd27a',
+    hillFar: '#c98a3d', hillNear: '#a86f2c',
+    ground: '#7a4a21', groundTop: '#9c6b33', grass: '#5d8a3c',
+  },
+  garden: {
+    skyTop: '#8fc24e', skyMid: '#b8d96a', skyLow: '#ffe9a0',
+    hillFar: '#6a9a44', hillNear: '#4e7d33',
+    ground: '#5a3d1e', groundTop: '#7a5a30', grass: '#3f7a2e',
+  },
+  kitchen: {
+    skyTop: '#f2d8a0', skyMid: '#f7e3b8', skyLow: '#fbeecb',
+    hillFar: '#d8b078', hillNear: '#c09a62',
+    ground: '#8a5a34', groundTop: '#a8764a', grass: '#7a5a30',
+  },
+};

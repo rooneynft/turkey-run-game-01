@@ -3,13 +3,13 @@
 // (patrol / suspicious / chase / search) and a vision cone; the oven burns,
 // carving knives rain, pumpkins roll, and corn pays score. Reach 1200 m to
 // escape Thanksgiving dinner. Title → run → caught or escaped → restart.
-import { CFG, STAGES } from './config.js';
+import { CFG, STAGES, stageAt } from './config.js';
 import { mulberry32, hashSeed } from './random.js';
 import { createInput } from './input.js';
 import { createAudio } from './audio.js';
 import { createParticles } from './particles.js';
 import { createTurkey, updateTurkey, drawTurkey } from './turkey.js';
-import { createFarmer, updateFarmer, drawFarmer, farmerHearDash } from './farmer.js';
+import { createFarmer, updateFarmer, drawFarmer, farmerHearDash, setFarmerPace } from './farmer.js';
 import { createHazards, updateHazards, drawHazards } from './hazards.js';
 import { createWorld, drawWorld } from './world.js';
 import { drawHUD, drawTitle, drawEnd } from './hud.js';
@@ -35,7 +35,8 @@ const state = {
   lives: CFG.LIVES,
   best: 0,
   stageName: STAGES[0].name,
-  camX: 0,
+  stageIdx: 0,
+  camX: 420,
   time: 0,
   banner: '',
   bannerSub: '',
@@ -60,7 +61,11 @@ function resetRun(seedStr) {
   state.score = 0;
   state.corn = 0;
   state.lives = CFG.LIVES;
-  state.camX = 0;
+  state.stageIdx = 0;
+  state.stageName = STAGES[0].name;
+  setFarmerPace(state.farmer, STAGES[0].farmerChase);
+  // Title backdrop: scroll past the first haystack so the bird stands clear.
+  state.camX = 420;
   state.time = 0;
   state.banner = 'RUN! THANKSGIVING IS COMING!';
   state.bannerSub = 'Farmer Gus is behind you';
@@ -72,6 +77,8 @@ function resetRun(seedStr) {
 
 function startRun() {
   resetRun('gobble-dash-farmyard');
+  // Gameplay starts at distance zero, even though the title sat at camX 420.
+  state.camX = 0;
   state.mode = 'play';
   audio.unlock();
   audio.gobble();
@@ -108,7 +115,12 @@ function onHit(kind) {
   if (state.lives <= 0) {
     onCaught();
   } else {
-    state.banner = kind === 'oven' ? 'OUCH — THE OVEN BITES!' : kind === 'knife' ? 'OUCH — A KNIFE!' : 'OUCH — PUMPKIN!';
+    const label =
+      kind === 'oven' ? 'OUCH — THE OVEN BITES!' :
+      kind === 'knife' ? 'OUCH — A KNIFE!' :
+      kind === 'rake' ? 'OUCH — A RAKE!' :
+      kind === 'tknife' ? 'OUCH — THROWN KNIFE!' : 'OUCH — PUMPKIN!';
+    state.banner = label;
     state.bannerSub = `${state.lives} ${state.lives === 1 ? 'life' : 'lives'} left — keep running!`;
     state.bannerColor = '#ff6a4e';
     state.bannerT = 1.6;
@@ -146,6 +158,20 @@ function step(dt) {
   state.score = Math.floor(state.distM) + state.corn * CFG.CORN_SCORE;
   if (state.turkey.stumble > 0) state.turkey.stumble -= dt;
 
+  // Stage gates: crossing 400 m / 800 m swaps the scenery, the hazards
+  // and the farmer's pace, with a gate banner like the winners do.
+  const newStage = stageAt(state.distM);
+  if (newStage !== state.stageIdx) {
+    state.stageIdx = newStage;
+    state.stageName = STAGES[newStage].name;
+    setFarmerPace(state.farmer, STAGES[newStage].farmerChase);
+    state.banner = newStage === 1 ? '🌻 TO THE GARDEN — GUS IS FASTER!' : '🔥 INTO THE KITCHEN — WATCH THE OVEN! 🔥';
+    state.bannerSub = newStage === 1 ? 'Rakes underfoot — jump them' : 'Ovens, falling knives, thrown knives';
+    state.bannerColor = newStage === 1 ? '#b8d96a' : '#ff9a3c';
+    state.bannerT = 2.4;
+    audio.alarm();
+  }
+
   updateFarmer(state.farmer, state.turkey, dt, audio, () => {
     state.banner = '⚠ GUS IS ONTO YOU — RUN! ⚠';
     state.bannerSub = 'Farmer Gus is closing in';
@@ -154,7 +180,7 @@ function step(dt) {
   });
 
   const events = { corn: 0, hit: null };
-  updateHazards(state.hazards, dt, state.distM, scrollPx, state.turkey, events);
+  updateHazards(state.hazards, dt, state.distM, scrollPx, state.turkey, events, state.stageIdx, STAGES[state.stageIdx].knifeBase);
   if (events.corn > 0) {
     state.corn += events.corn;
     audio.pickup();
@@ -168,7 +194,7 @@ function step(dt) {
     onCaught();
   }
 
-  // Escaped? 1200 m of farmyard behind the bird.
+  // Escaped? 1200 m through three stages behind the bird.
   if (state.distM >= CFG.TARGET_M && state.mode === 'play') {
     particles.feathers(state.turkey.x, state.turkey.y, 20, '#ffd94a');
     endRun(true);
@@ -187,7 +213,7 @@ function render() {
   if (state.shake > 0) {
     ctx.translate((Math.random() - 0.5) * 10 * state.shake, (Math.random() - 0.5) * 8 * state.shake);
   }
-  drawWorld(ctx, state.world, state.camX, 0.016);
+  drawWorld(ctx, state.world, state.camX, 0.016, state.stageIdx);
   drawHazards(ctx, state.hazards);
   drawFarmer(ctx, state.farmer);
   drawTurkey(ctx, state.turkey);

@@ -11,14 +11,20 @@ export function getShot() {
 export function applyShot(state, shot) {
   // Scroll the backdrop so no background haystack sits on the turkey.
   state.camX = 420;
+  // Staged frames never run step(), so set the stage explicitly here —
+  // the world theme, the stage label and the hazards all follow stageIdx.
   // state: { mode, distM, score, corn, lives, turkey, farmer, hazards, banner... }
   if (shot === 'start') {
     state.mode = 'title';
+    state.stageIdx = 0;
+    state.stageName = 'STAGE 1 — THE FARMYARD';
     state.turkey.y = CFG.GROUND_Y - 46;
     return;
   }
   if (shot === 'play') {
     state.mode = 'play';
+    state.stageIdx = 0;
+    state.stageName = 'STAGE 1 — THE FARMYARD';
     state.distM = 247;
     state.score = 569;
     state.corn = 6;
@@ -41,7 +47,11 @@ export function applyShot(state, shot) {
     return;
   }
   if (shot === 'oven') {
+    // The kitchen frame: stage 3, two ovens, a falling knife, a stuck knife
+    // and a thrown knife flying in at turkey height.
     state.mode = 'play';
+    state.stageIdx = 2;
+    state.stageName = 'STAGE 3 — THE KITCHEN';
     state.distM = 812;
     state.score = 1240;
     state.corn = 14;
@@ -58,6 +68,7 @@ export function applyShot(state, shot) {
       { kind: 'oven', x: 1080, y: CFG.GROUND_Y - 74, w: 96, h: 148, fire: 0.4 },
       { kind: 'knife', x: 700, y: 180, w: 18, h: 64, vy: 0, rot: 0.2, stuck: false },
       { kind: 'knife', x: 1010, y: CFG.GROUND_Y - 20, w: 18, h: 64, vy: 0, rot: 0.1, stuck: true },
+      { kind: 'tknife', x: 1220, y: CFG.GROUND_Y - 60, w: 64, h: 18, vx: 0, rot: -0.06 },
       { kind: 'corn', x: 520, y: CFG.GROUND_Y - 46, w: 34, h: 40, taken: false, bob: 0.2 },
       { kind: 'pumpkin', x: 1220, y: CFG.GROUND_Y - 26, w: 52, h: 52, vx: 0, rot: 0.9 },
     );
@@ -66,6 +77,8 @@ export function applyShot(state, shot) {
   if (shot === 'end') {
     state.mode = 'end';
     state.won = true;
+    state.stageIdx = 2;
+    state.stageName = 'STAGE 3 — THE KITCHEN';
     state.distM = 1200;
     state.score = 2480;
     state.corn = 21;
