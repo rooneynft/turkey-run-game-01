@@ -23,6 +23,7 @@ canvas.height = CFG.H;
 const input = createInput(canvas);
 const audio = createAudio();
 const particles = createParticles();
+window.__game = null; // debug hook (set below): lets a test read mode / distance / gap live
 const SEED = hashSeed('gobble-dash-farmyard');
 
 const state = {
@@ -47,6 +48,7 @@ const state = {
   world: null,
   rng: null,
 };
+window.__game = state;
 
 function resetRun(seedStr) {
   state.rng = mulberry32(hashSeed(seedStr || 'gobble-dash-farmyard'));
@@ -224,6 +226,7 @@ resetRun('gobble-dash-farmyard');
 state.mode = 'title';
 
 const shot = getShot();
+const autoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
 if (shot) {
   // Staged frame: freeze the world and render once, deterministically.
   applyShot(state, shot);
@@ -231,6 +234,7 @@ if (shot) {
   render();
   window.__shotReady = true;
 } else {
+  if (autoplay) startRun();
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
