@@ -9,6 +9,8 @@ export function getShot() {
 }
 
 export function applyShot(state, shot) {
+  // Scroll the backdrop so no background haystack sits on the turkey.
+  state.camX = 420;
   // state: { mode, distM, score, corn, lives, turkey, farmer, hazards, banner... }
   if (shot === 'start') {
     state.mode = 'title';

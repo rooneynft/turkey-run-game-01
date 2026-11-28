@@ -73,7 +73,11 @@ export function drawHUD(ctx, s) {
   bar(ctx, W - 252, CFG.H - 36, 222, 10, gapFrac, s.farmerState === 'chase' ? PALETTE.danger : PALETTE.hudBar);
 
   // Bottom-center: controls hint
-  ctx.fillStyle = 'rgba(46,26,8,0.6)';
+  ctx.fillStyle = 'rgba(46,26,8,0.65)';
+  ctx.beginPath();
+  ctx.roundRect(W / 2 - 150, CFG.H - 40, 300, 24, 10);
+  ctx.fill();
+  ctx.fillStyle = '#fff6e0';
   ctx.font = 'bold 14px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('SPACE jump  •  SHIFT dash  •  M sound', W / 2, CFG.H - 22);
