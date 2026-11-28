@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOBBLE DASH — a turkey escape game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #2e1a08;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+  }
+  #wrap {
+    width: 1280px;
+    max-width: 100vw;
+    line-height: 0;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #ffb347;
+    image-rendering: auto;
+  }
+  #hint {
+    line-height: 1.4;
+    color: #fff6e0;
+    text-align: center;
+    font-size: 14px;
+    padding: 10px 0 0;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hint">GOBBLE DASH — SPACE jump &nbsp;•&nbsp; SHIFT dash &nbsp;•&nbsp; M sound &nbsp;•&nbsp; click to start / restart</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
